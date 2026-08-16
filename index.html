@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#8b4513">
+  <meta name="description" content="Հացի արտադրության և բաշխման կառավարում">
+  <title>Հացի արտադրության կառավարում</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">🍞</div>
+    <div><h1>Հացի արտադրություն</h1><p>Արտադրություն և բաշխում</p></div>
+  </div>
+  <div class="date-control">
+    <label for="datePicker">Ամսաթիվ</label>
+    <input id="datePicker" type="date">
+    <button id="todayBtn" class="btn btn-light">Այսօր</button>
+  </div>
+</header>
+
+<nav class="nav">
+  <button class="nav-btn active" data-page="home">Գլխավոր</button>
+  <button class="nav-btn" data-page="production">Արտադրություն</button>
+  <button class="nav-btn" data-page="distribution">Բաշխում</button>
+  <button class="nav-btn" data-page="report">Հաշվետվություն</button>
+  <button class="nav-btn" data-page="history">Պատմություն</button>
+</nav>
+
+<main>
+  <section id="home" class="page active">
+    <div class="dashboard">
+      <article class="stat"><span>Ընդհանուր արտադրություն</span><strong id="sProduced">0</strong></article>
+      <article class="stat"><span>Ընդհանուր հեռացված</span><strong id="sRemoved">0</strong></article>
+      <article class="stat"><span>Մաքուր արտադրանք</span><strong id="sNet">0</strong></article>
+      <article class="stat"><span>Ընդհանուր բաշխված</span><strong id="sDist">0</strong></article>
+      <article class="stat"><span>Մնացորդ</span><strong id="sRemain">0</strong></article>
+    </div>
+
+    <div id="status" class="status ok">Հաշվարկը ճիշտ է</div>
+
+    <article class="card quick-card">
+      <h2>⚡ Արագ մուտք</h2>
+      <div class="quick-row">
+        <input id="quickInput" autocomplete="off" placeholder="Օր․ MM 30 կամ Shop1 PM 40 կամ -4 PM">
+        <button id="quickBtn" class="btn btn-primary">Ավելացնել</button>
+      </div>
+      <p class="hint">Արտադրություն՝ <b>MM 30</b> · Հեռացում՝ <b>-4 PM</b> · Բաշխում՝ <b>Shop1 PM 40</b></p>
+    </article>
+
+    <article class="card">
+      <div class="card-title"><h2>Օրվա աղյուսակ</h2><span id="tableDate" class="small"></span></div>
+      <div id="mainTable" class="table-wrap"></div>
+    </article>
+  </section>
+
+  <section id="production" class="page">
+    <article class="card form-card">
+      <h2>Արտադրություն</h2>
+      <p class="small">Ավելացրեք արտադրված հացի քանակը։ Նախորդ քանակը չի փոխարինվում։</p>
+      <div class="form-grid">
+        <label>Հացի տեսակ<select id="prodBread"></select></label>
+        <label>Քանակ<input id="prodQty" type="number" min="1" step="1" placeholder="Քանակ"></label>
+        <button id="prodBtn" class="btn btn-primary full">Ավելացնել արտադրություն</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="distribution" class="page">
+    <article class="card form-card">
+      <h2>Բաշխում</h2>
+      <p class="small">Բաշխումը չի կարող գերազանցել տվյալ հացի հասանելի քանակը։</p>
+      <div class="form-grid">
+        <label>Վայր<select id="distLocation"></select></label>
+        <label>Հացի տեսակ<select id="distBread"></select></label>
+        <label>Քանակ<input id="distQty" type="number" min="1" step="1" placeholder="Քանակ"></label>
+        <button id="distBtn" class="btn btn-primary">Բաշխել</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="report" class="page">
+    <article class="card">
+      <div class="card-title"><h2>Վերջնական հաշվետվություն</h2><span id="reportDate" class="small"></span></div>
+      <div id="reportStatus"></div>
+      <div id="reportTable" class="table-wrap"></div>
+    </article>
+    <article class="card">
+      <h2>Արտահանում</h2>
+      <div class="button-row">
+        <button id="csvBtn" class="btn btn-primary">Ներբեռնել CSV</button>
+        <button id="excelBtn" class="btn btn-secondary">Ներբեռնել Excel</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="history" class="page">
+    <article class="card">
+      <div class="card-title"><h2>Պատմություն</h2><span id="historyDate" class="small"></span></div>
+      <p class="small">Յուրաքանչյուր գործողություն պահպանվում է։ Սխալ գործողությունը կարող եք հետարկել։</p>
+      <div id="historyList"></div>
+    </article>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="alert"></div>
+<script src="app.js"></script>
+</body>
+</html>

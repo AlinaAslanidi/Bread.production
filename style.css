@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+:root{--bg:#f6f2ed;--card:#fff;--ink:#2b211b;--muted:#766960;--accent:#8b4513;--accent2:#a85d24;--line:#e5ddd5;--danger:#c62828;--ok:#237a3b;--shadow:0 3px 14px rgba(55,35,20,.08)}
+html{font-family:"Noto Sans Armenian","Segoe UI",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:var(--accent);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;gap:15px;align-items:center;box-shadow:0 2px 10px #0003}
+.brand{display:flex;align-items:center;gap:10px}.brand-icon{font-size:28px}
+h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;font-size:11px;opacity:.85}
+.date-control{display:flex;align-items:center;gap:6px}.date-control label{font-size:11px}.date-control input{width:135px}
+input,select{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:11px;outline:none;width:100%}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 2px #8b451322}
+.nav{position:sticky;top:69px;z-index:19;background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px}
+.nav-btn{border:0;background:#f2ece6;color:var(--ink);border-radius:10px;padding:11px 5px;font-weight:700;font-size:12px}.nav-btn.active{background:var(--accent);color:#fff}
+main{max-width:1450px;margin:auto;padding:12px}.page{display:none}.page.active{display:block}
+.dashboard{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:var(--shadow)}
+.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin:0 0 10px}.card-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.card-title h2{margin:0}
+.quick-row{display:grid;grid-template-columns:1fr auto;gap:8px}.hint,.small{font-size:12px;color:var(--muted)}
+.btn{border:0;border-radius:11px;padding:12px 15px;font-weight:800;min-height:44px}.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent2)}.btn-secondary{background:#eee6df;color:var(--ink)}.btn-light{background:#fff;color:var(--ink);padding:9px 11px}
+.status{padding:13px;border-radius:11px;font-weight:800;margin-bottom:12px}.status.ok{background:#e8f5eb;color:var(--ok)}.status.bad{background:#ffebee;color:var(--danger)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid label{font-size:12px;font-weight:700}.form-grid label input,.form-grid label select{margin-top:5px}.full{grid-column:1/-1}
+.button-row{display:flex;gap:8px;flex-wrap:wrap}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:1100px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);font-size:12px;text-align:right;white-space:nowrap}th{background:#f2ece6;font-weight:800}th:first-child,td:first-child{text-align:left}
+tfoot th{background:#e9dfd5;font-weight:900}.negative{color:var(--danger);font-weight:900}.num{font-variant-numeric:tabular-nums}
+.historyitem{display:grid;grid-template-columns:55px 1fr auto;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.historyitem:last-child{border-bottom:0}.time{font-size:12px;color:var(--muted)}
+.undo{border:0;background:#fee2e2;color:#991b1b;border-radius:9px;padding:8px;font-weight:800}
+.toast{position:fixed;z-index:50;left:12px;right:12px;bottom:15px;padding:14px;border-radius:12px;background:#2b211b;color:#fff;display:none;box-shadow:0 4px 18px #0004}.toast.show{display:block}.toast.error{background:var(--danger)}
+@media(max-width:760px){.topbar{align-items:flex-start}.date-control{flex-wrap:wrap;justify-content:flex-end}.date-control input{width:125px}.dashboard{grid-template-columns:repeat(2,1fr)}.dashboard .stat:last-child{grid-column:1/-1}.stat strong{font-size:20px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.quick-row{grid-template-columns:1fr}.nav{top:72px}.nav-btn{font-size:11px;padding:10px 3px}}
+@media(max-width:420px){.brand-icon{font-size:23px}.brand h1{font-size:17px}.brand p{font-size:10px}.date-control label{display:none}.date-control input{width:120px}.btn{padding:11px 12px}}
